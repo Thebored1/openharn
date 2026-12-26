@@ -2,7 +2,7 @@
 
 A tiny, local-first coding agent for **small** language models.
 
-openharn is ~1,500 lines of Rust: a thin agent loop against any OpenAI-compatible
+openharn is about 3,800 lines of Rust: a thin agent loop against any OpenAI-compatible
 endpoint, plus a battle-tested edit engine, deliberately designed so that a *small*
 local model — think **MiniCPM-0.8B** or similar — can do real coding tasks (read,
 search, edit, run) reliably.
@@ -10,6 +10,21 @@ search, edit, run) reliably.
 The premise: **the harness matters more than the model.** A capable model wrapped
 in a sloppy harness looks broken; a small model wrapped in a good one punches far
 above its weight. openharn is that harness, kept small enough to read in one sitting.
+
+## Results
+
+A 2-bit LFM2-8B model on CPU, scored on a fixed 200-example subset of BFCL v4, with no fine-tuning:
+
+| Configuration | Overall |
+|---|---|
+| Raw native function calling | 47.5% |
+| Prompt-tools + strict grammar | 29.5% |
+| **openharn per-request policy** | **63.0%** |
+
+The harness was tuned on this same subset, so treat the numbers as directional, not as
+leaderboard scores. The paper covers the per-category results, what failed, and what the
+results do not establish:
+[*Inference-Time Recovery of Tool-Use Capability in Low-Bit Quantised Large Language Models*](https://doi.org/10.5281/zenodo.21473264).
 
 ## Why
 

@@ -16,7 +16,7 @@ our complexity budget on *structure*, not on the model:
 - trim context to fit the window,
 - recover from the model/server's weaknesses instead of trusting them.
 
-Everything is deliberate and visible — no agent framework, ~1,500 lines of Rust.
+Everything is deliberate and visible — no agent framework, about 3,800 lines of Rust.
 
 ## Core loop (the only mandatory piece)
 
