@@ -24,7 +24,7 @@ A 2-bit LFM2-8B model on CPU, scored on a fixed 200-example subset of BFCL v4, w
 The harness was tuned on this same subset, so treat the numbers as directional, not as
 leaderboard scores. The paper covers the per-category results, what failed, and what the
 results do not establish:
-[*Inference-Time Recovery of Tool-Use Capability in Low-Bit Quantised Large Language Models*](https://doi.org/10.5281/zenodo.21473264).
+[*Inference-Time Recovery of Tool-Use Capability in Low-Bit Quantised Large Language Models*](https://doi.org/10.5281/zenodo.21473098).
 
 ## Why
 

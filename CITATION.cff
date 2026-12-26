@@ -5,7 +5,7 @@ authors:
     given-names: "Nitesh"
 title: "openharn: A Tiny, Local-First Coding Agent for Small Language Models"
 version: 0.1.1
-doi: "10.5281/zenodo.21473264"
+doi: "10.5281/zenodo.21473685"
 date-released: 2026-07-21
 url: "https://github.com/Thebored1/openharn"
 license: "MIT"
@@ -18,7 +18,7 @@ preferred-citation:
   year: 2026
   url: "https://github.com/Thebored1/openharn"
   version: "0.1.1"
-  doi: "10.5281/zenodo.21473264"
+  doi: "10.5281/zenodo.21473685"
   license: "MIT"
 references:
   - type: "article"
