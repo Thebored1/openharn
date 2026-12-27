@@ -81,6 +81,11 @@ of scope.
   `ESCALATE`), with pre/post verification and localized retries. This is useful for models
   that can emit JSON reliably but cannot use native function calling. See
   [dual execution modes](notes/dual-execution-modes.md).
+- **Long-task mode** (`--task <file>`) — for a job that ends in several files. The harness
+  reads the inputs, asks the model for one file at a time in plain text, runs the scripts it
+  writes and sends errors back, until every named file exists. It runs model-written scripts in
+  the working directory; `OPENHARN_NO_RUN=1` turns that off. Results and limits:
+  [18 multi-step tasks with a 2-bit model](notes/lrab-long-tasks.md).
 - **Local or cloud** — any OpenAI-compatible endpoint via `base_url` + optional key.
 - **Serve mode** (`--serve` / `OPENHARN_SERVE=1`) — openharn itself becomes an
   OpenAI-compatible HTTP server (`POST /v1/chat/completions`, `GET /v1/models`,

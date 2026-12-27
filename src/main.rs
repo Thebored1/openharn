@@ -1,3 +1,4 @@
+mod task;
 mod agent;
 mod edit;
 mod tools;
@@ -45,6 +46,7 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
     let mut cwd_arg: Option<String> = None;
     let mut serve_flag = false;
+    let mut task_file: Option<String> = None;
     let mut i = 1;
     while i < args.len() {
         let a = &args[i];
@@ -59,6 +61,13 @@ fn main() {
         } else if let Some(p) = a.strip_prefix("--config=") {
             config_path = Some(p.to_string());
             i += 1;
+        } else if a == "--task" {
+            task_file = args.get(i + 1).cloned();
+            if task_file.is_none() {
+                eprintln!("[task] --task requires a file");
+                std::process::exit(2);
+            }
+            i += 2;
         } else if a == "--serve" {
             serve_flag = true;
             i += 1;
@@ -145,6 +154,20 @@ fn main() {
         cfg.model,
         cwd.display()
     );
+
+    // Long-task mode: the whole file is ONE request, worked on until its files exist.
+    if let Some(path) = task_file {
+        let text = match std::fs::read_to_string(&path) {
+            Ok(t) => t,
+            Err(e) => {
+                eprintln!("[task] {path}: {e}");
+                std::process::exit(2);
+            }
+        };
+        let mut session = tools::Session::new(cwd);
+        let ok = task::run(&cfg, &mut session, &text, &tools_schema);
+        std::process::exit(if ok { 0 } else { 1 });
+    }
     println!("type a request; /reset clears context, /exit quits.\n");
 
     let mut history: Vec<Value> = Vec::new();

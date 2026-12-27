@@ -44,11 +44,7 @@ pub fn run_slm(
     let mut state = SlmState::new(user.to_string(), max_steps, observation_char_budget);
 
     // Reuse a blocking client
-    let client = reqwest::blocking::Client::builder()
-        .pool_max_idle_per_host(0)
-        .connect_timeout(std::time::Duration::from_secs(10))
-        .build()
-        .unwrap_or_else(|_| reqwest::blocking::Client::new());
+    let client = crate::agent::http_client();
     let url = format!("{}/chat/completions", cfg.base_url.trim_end_matches('/'));
 
     // Use tokio runtime for async tool calls

@@ -38,6 +38,18 @@ const HISTORY_BUDGET: usize = 16_000;
 /// paths). Cap it so one result can't blow the context on its own.
 const TOOL_RESULT_CAP: usize = 4_000;
 
+/// HTTP client for the model server. The blocking client gives up after 30 seconds by
+/// default, which a slow CPU can spend just reading the prompt, so there is no total
+/// timeout; an unreachable server still fails fast through `connect_timeout`.
+pub(crate) fn http_client() -> reqwest::blocking::Client {
+    reqwest::blocking::Client::builder()
+        .pool_max_idle_per_host(0)
+        .connect_timeout(std::time::Duration::from_secs(10))
+        .timeout(None)
+        .build()
+        .expect("HTTP client")
+}
+
 fn cap_result(mut s: String) -> String {
     if s.chars().count() > TOOL_RESULT_CAP {
         s = s.chars().take(TOOL_RESULT_CAP).collect();
@@ -164,11 +176,7 @@ pub fn run(cfg: &Config, history: &mut Vec<Value>, session: &mut tools::Session,
     // streamed (SSE) response the pooled socket can be left half-consumed, and the
     // NEXT request on it fails at send ("error sending request"). A fresh
     // connection each turn avoids that entirely.
-    let client = reqwest::blocking::Client::builder()
-        .pool_max_idle_per_host(0)
-        .connect_timeout(std::time::Duration::from_secs(10))
-        .build()
-        .unwrap_or_else(|_| reqwest::blocking::Client::new());
+    let client = http_client();
     let url = format!("{}/chat/completions", cfg.base_url.trim_end_matches('/'));
     // Spiral guard: a small model that repeats the exact same call is stuck, not
     // thorough. Track calls made this run and short-circuit exact repeats.
@@ -529,7 +537,7 @@ let strict = narrow || std::env::var_os("OPENHARN_STRICT_TOOLS").is_some();
 /// the (possibly chunked) tool-call deltas, and return the full text + assembled
 /// tool calls. Prints a tok/s stats line from llama-server's timings (or usage +
 /// wall time as a fallback).
-fn stream_response(
+pub(crate) fn stream_response(
     resp: reqwest::blocking::Response,
     no_think: bool,
     suppress_output: bool,
@@ -1447,7 +1455,7 @@ pub fn fc_proxy_once(cfg: &Config, messages: &[Value], tools: &Value) -> (Vec<Va
     // gives the model time to plan all operations before the grammar forces the
     // call array, avoiding under-decomposition. Falls back silently if the server
     // has no /apply-template (non-llama.cpp endpoints).
-    let client = reqwest::blocking::Client::new();
+    let client = http_client();
     let url = format!("{}/chat/completions", cfg.base_url.trim_end_matches('/'));
     if policy.native_template || std::env::var_os("OPENHARN_NATIVE_TEMPLATE").is_some() {
         if let Some(out) = fc_native_template(cfg, messages, tools) {
@@ -1597,7 +1605,7 @@ fn fc_native_template(
     messages: &[Value],
     tools: &Value,
 ) -> Option<(Vec<Value>, String, u64, u64)> {
-    let client = reqwest::blocking::Client::new();
+    let client = http_client();
     // /apply-template and /completion live at the server root, not under /v1.
     let root = {
         let b = cfg.base_url.trim_end_matches('/');
