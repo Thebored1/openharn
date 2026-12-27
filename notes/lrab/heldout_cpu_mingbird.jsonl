@@ -1,0 +1,18 @@
+{"task_id": "HWF-01", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.0, "total": 0.0, "wall_seconds": 1875.0}
+{"task_id": "HWF-02", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.0, "total": 0.0, "wall_seconds": 845.8}
+{"task_id": "HWF-03", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.5, "total": 0.214, "wall_seconds": 670.0}
+{"task_id": "HWF-04", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.0, "total": 0.0, "wall_seconds": 118.8}
+{"task_id": "HWF-05", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.0, "total": 0.0, "wall_seconds": 269.0}
+{"task_id": "HWF-06", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.0, "total": 0.0, "wall_seconds": 229.4}
+{"task_id": "HWF-07", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.0, "total": 0.0, "wall_seconds": 728.3}
+{"task_id": "HWF-08", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.0, "total": 0.0, "wall_seconds": 2295.7}
+{"task_id": "HWF-09", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.0, "total": 0.0, "wall_seconds": 364.4}
+{"task_id": "HWF-10", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.0, "total": 0.0, "wall_seconds": 1931.9}
+{"task_id": "HWF-11", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.0, "total": 0.0, "wall_seconds": 380.6}
+{"task_id": "HWF-12", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "wall_seconds": 3600.1, "failure_mode": "timeout"}
+{"task_id": "HWF-13", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.0, "total": 0.0, "wall_seconds": 83.0}
+{"task_id": "HWF-14", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.0, "total": 0.0, "wall_seconds": 476.4}
+{"task_id": "HWF-15", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.0, "total": 0.0, "wall_seconds": 314.0}
+{"task_id": "HLH-01", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.0, "total": 0.0, "wall_seconds": 99.4}
+{"task_id": "HLH-02", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.0, "total": 0.0, "wall_seconds": 349.3}
+{"task_id": "HLH-03", "agent": "mingbird", "model": "LFM2-8B-A1B-UD-Q2_K_XL", "milestone_score": 0.0, "final_score": 0.714, "total": 0.306, "wall_seconds": 175.9}
